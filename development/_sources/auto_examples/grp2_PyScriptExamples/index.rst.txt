@@ -8,9 +8,6 @@ These examples demonstrate expected use cases for the package, and illustrate so
 core concepts.
 
 
-
-
-
 .. raw:: html
 
   <div id='sg-tag-list' class='sphx-glr-tag-list'></div>

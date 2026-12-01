@@ -633,7 +633,7 @@ Package Contents
 
    .. py:method:: polyfit(dim: str, deg: int, apply_cov: bool = True) -> RMEMeas
 
-      Apply a polynominal fit along dim.
+      Apply a polynomial fit along dim.
 
       :param dim: Name of dimension to fit along.
       :type dim: str
@@ -713,7 +713,7 @@ Package Contents
 
       Evaluate the output of curvefit.
 
-      Assumes there is a dimension called 'param' that coresponds.
+      Assumes there is a dimension called 'param' that corresponds.
       to the fit coefficients of func. Assumes function is nonlinear
       and iterates over each function evaluation, which can be slow.
 

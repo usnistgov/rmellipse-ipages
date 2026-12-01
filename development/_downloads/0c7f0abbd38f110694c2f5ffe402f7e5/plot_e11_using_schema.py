@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Using Annotated Arrays
 ======================
@@ -31,7 +30,7 @@ class MeasurementMetadata(BaseModel):
     # Enable extra fields
     model_config = ConfigDict(extra='allow')
     operator: str
-    temperature_celcius: float
+    temperature_celsius: float
 
 
 class TimeAndFrequencySweep(rme.AnnotatedArray):
@@ -52,7 +51,7 @@ voltages = TimeAndFrequencySweep.zeros(
     frequency=np.linspace(1, 10, 10),
     attrs={
         'operator': 'reader',
-        'temperature_celcius': 23.5,
+        'temperature_celsius': 23.5,
     },
 )
 
@@ -61,7 +60,7 @@ current = TimeAndFrequencySweep.zeros(
     frequency=np.linspace(1, 10, 10),
     attrs={
         'operator': 'reader',
-        'temperature_celcius': 22.5,
+        'temperature_celsius': 22.5,
     },
 )
 
@@ -119,12 +118,13 @@ def max_time_average_power_frequency(
     frequency : float
         Frequency where the most time average power was measured
     temperature : float
-        Approximate temperatue from metadata.
+        Approximate temperature from metadata.
     """
 
-    mean_temp = np.mean(
-        [voltages.attrs['temperature_celcius'], current.attrs['temperature_celcius']]
-    )
+    mean_temp = np.mean([
+        voltages.attrs['temperature_celsius'],
+        current.attrs['temperature_celsius'],
+    ])
     power = voltages * current
     time_average = power.mean(dim='time')
     i_max = np.argmax(time_average.data)

@@ -662,7 +662,7 @@ Package Contents
 
    .. py:method:: polyfit(dim: str, deg: int, apply_cov: bool = True) -> RMEMeas
 
-      Apply a polynominal fit along dim.
+      Apply a polynomial fit along dim.
 
       :param dim: Name of dimension to fit along.
       :type dim: str
@@ -742,7 +742,7 @@ Package Contents
 
       Evaluate the output of curvefit.
 
-      Assumes there is a dimension called 'param' that coresponds.
+      Assumes there is a dimension called 'param' that corresponds.
       to the fit coefficients of func. Assumes function is nonlinear
       and iterates over each function evaluation, which can be slow.
 
@@ -918,7 +918,7 @@ Package Contents
 
       This function is called automatically by propagate to align and select
       common grid elements of RMEMeas objects so they are suitable for
-      arithemetic and linear algebra.
+      arithmetic and linear algebra.
 
       :param process_args: DESCRIPTION.
       :type process_args: tuple
@@ -960,7 +960,7 @@ Package Contents
 
 
 
-   .. py:method:: combine(*measurements: rmellipse.uobjects.RMEMeas, error_of_mean: bool = False, n_single_values: Union[float, int] = None, combine_basename: str = 'combined', add_uuid: bool = True, combine_categories: dict[str] = {'Type': 'A'}) -> rmellipse.uobjects.RMEMeas
+   .. py:method:: combine(*measurements: rmellipse.uobjects.RMEMeas, error_of_mean: bool = False, n_single_values: float | None = None, combine_basename: str = 'combined', add_uuid: bool = True, combine_categories: dict[str, str] = {'Type': 'A'}) -> rmellipse.uobjects.RMEMeas
 
       Combine repeated measurements with uncertainty into a single measurement.
 
@@ -995,7 +995,7 @@ Package Contents
 
 
 
-   .. py:method:: combine_across_dim(measurement: rmellipse.uobjects.RMEMeas, dim: str, error_of_mean: bool = False, n_single_values: Union[float, int] = None, combine_basename: str = 'combined', add_uuid: bool = True, combine_categories: dict[str] = {'Type': 'A'}) -> rmellipse.uobjects.RMEMeas
+   .. py:method:: combine_across_dim(measurement: rmellipse.uobjects.RMEMeas, dim: str, error_of_mean: bool = False, n_single_values: float | None = None, combine_basename: str = 'combined', add_uuid: bool = True, combine_categories: dict[str, str] = {'Type': 'A'}) -> rmellipse.uobjects.RMEMeas
 
       Combine repeated measurements that are within a single RMEMeas object
       across a dimension with uncertainty into a single measurement.
@@ -1031,11 +1031,11 @@ Package Contents
 
 
 
-.. py:function:: load_object(saved_object: Union[GROUP, DATASET], parent: GROUP_SAVEABLE = None, load_big_objects: bool = True, vlen_object_encoding: str = str) -> any
+.. py:function:: load_object(saved_object: GROUP | DATASET, parent: GROUP_SAVEABLE = None, load_big_objects: bool = True, vlen_object_encoding: str = str) -> any
 
    Construct Python object from group or dataset.
 
-   :param saved_object: Group or datset that contains Python object.
+   :param saved_object: Group or dataset that contains Python object.
    :type saved_object: Union[GROUP, DATASET]
    :param parent: Parent of this object (Python object). The default is None.
    :type parent: GROUP_SAVEABLE, optional
@@ -1113,15 +1113,15 @@ Package Contents
        groups. There should be a 1-1 mapping of objects to groups.
 
        * After initialization, the group saveable object is independent
-       from the goup that it was initialized from, and the group(s) it was
+       from the group that it was initialized from, and the group(s) it was
        saved to. So, changing the group saveable object does not change either
        the group it was initialized from, or the group(s) it was saved to.
 
-   Recomendations for derived classes
+   Recommendations for derived classes
    ----------------------------------
        * All attributes should be saveable types (see module description)
 
-       * The names of all attributes match the keywords of contructor
+       * The names of all attributes match the keywords of constructor
        keyword arguments. Ex. if the object has an attribute called "foo",
        the constructor will take a keyword argument called "foo".
 
@@ -1231,7 +1231,7 @@ Package Contents
 
       If there is already an object with the same unique id in a
       parent's lookup table, then that is the real one, and this is a copy.
-      In that case, do not upate the lookup table.
+      In that case, do not update the lookup table.
 
       :param unique_id: The hex representation of the unique id of an object stored in a
                         subtree.
@@ -1269,10 +1269,10 @@ Package Contents
       data.attrs["name"] == key.
 
       :param key: Name of child. If None, check if the data has a name.
-                  The defualt is None.
+                  The default is None.
       :type key: str, optional
       :param data: Data to add. If None, initialize an empty group_saveable object.
-                   The defualt is None.
+                   The default is None.
       :type data: SAVEABLE, optional
       :param is_big_object: If True, when this object is read from a file, it will
                             be ignored if the load_big_objects argument is set to False.
@@ -1335,7 +1335,7 @@ Package Contents
 
 
 
-   .. py:method:: zeros(attrs: Mapping | None = None, **coords: numpy.ndarray | xarray.DataArray) -> AnnotatedArray
+   .. py:method:: zeros(attrs: collections.abc.Mapping | None = None, **coords: numpy.ndarray | xarray.DataArray) -> AnnotatedArray
       :classmethod:
 
 
@@ -1343,7 +1343,7 @@ Package Contents
 
       If extra coordinates are
       supplied they will be inserted at the first arbitrary dimension
-      specificier in the AnnotatedArray's schema ('...'). Coordinates
+      specifier in the AnnotatedArray's schema ('...'). Coordinates
       with set values can be ignored, and will be automatically inserted.
 
       Zero array is initialized with numpy.zeros.
@@ -1363,7 +1363,7 @@ Package Contents
 
 
 
-   .. py:method:: zeros_from(prototype: AnnotatedArray, drop_dims: list[str] | None = None, rename_dims: Mapping | None = None, use_coords: Mapping | None = None, reorder: bool = True, validate: bool = True, attrs: Mapping | None = None, **coords) -> AnnotatedArray
+   .. py:method:: zeros_from(prototype: AnnotatedArray, drop_dims: list[str] | None = None, rename_dims: collections.abc.Mapping | None = None, use_coords: collections.abc.Mapping | None = None, reorder: bool = True, validate: bool = True, attrs: collections.abc.Mapping | None = None, **coords) -> AnnotatedArray
       :classmethod:
 
 
@@ -1400,7 +1400,7 @@ Package Contents
 
 
 
-.. py:class:: ArraySchema(shape: tuple[str | int | types.EllipsisType, ...], dims: tuple[str | types.EllipsisType, ...], dtype: type | None = None, units: str | None = None, coords: Mapping = {}, attrs: pydantic.BaseModel = None)
+.. py:class:: ArraySchema(shape: tuple[str | int | types.EllipsisType, ...], dims: tuple[str | types.EllipsisType, ...], dtype: type | None = None, units: str | None = None, coords: collections.abc.Mapping = {}, attrs: pydantic.BaseModel = None)
 
    Bases: :py:obj:`dict`
 
@@ -1418,7 +1418,7 @@ Package Contents
                 ellipses.
    :type dims: tuple[str | EllipsisType, ...]
    :param dtype: Type must be parseable by numpy's dtype (e.g. f8, c8, u8, etc).
-                 None means no datatype requriement, can be Any.
+                 None means no datatype requirement, can be Any.
    :type dtype: type | None
    :param units: Mapping of units to the array structure.
    :type units: Mapping, optional
@@ -1445,7 +1445,7 @@ Package Contents
       :param arr: Array to check.
       :type arr: AnnotatedArray
       :param attach_schema: If True, the schema is dumped into a string and
-                            attatched to the attrs of the input data array.
+                            attached to the attrs of the input data array.
                             The default is True.
       :type attach_schema: bool, optional
 

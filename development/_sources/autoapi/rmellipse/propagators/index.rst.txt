@@ -190,7 +190,7 @@ Package Contents
 
       This function is called automatically by propagate to align and select
       common grid elements of RMEMeas objects so they are suitable for
-      arithemetic and linear algebra.
+      arithmetic and linear algebra.
 
       :param process_args: DESCRIPTION.
       :type process_args: tuple
@@ -232,7 +232,7 @@ Package Contents
 
 
 
-   .. py:method:: combine(*measurements: rmellipse.uobjects.RMEMeas, error_of_mean: bool = False, n_single_values: Union[float, int] = None, combine_basename: str = 'combined', add_uuid: bool = True, combine_categories: dict[str] = {'Type': 'A'}) -> rmellipse.uobjects.RMEMeas
+   .. py:method:: combine(*measurements: rmellipse.uobjects.RMEMeas, error_of_mean: bool = False, n_single_values: float | None = None, combine_basename: str = 'combined', add_uuid: bool = True, combine_categories: dict[str, str] = {'Type': 'A'}) -> rmellipse.uobjects.RMEMeas
 
       Combine repeated measurements with uncertainty into a single measurement.
 
@@ -267,7 +267,7 @@ Package Contents
 
 
 
-   .. py:method:: combine_across_dim(measurement: rmellipse.uobjects.RMEMeas, dim: str, error_of_mean: bool = False, n_single_values: Union[float, int] = None, combine_basename: str = 'combined', add_uuid: bool = True, combine_categories: dict[str] = {'Type': 'A'}) -> rmellipse.uobjects.RMEMeas
+   .. py:method:: combine_across_dim(measurement: rmellipse.uobjects.RMEMeas, dim: str, error_of_mean: bool = False, n_single_values: float | None = None, combine_basename: str = 'combined', add_uuid: bool = True, combine_categories: dict[str, str] = {'Type': 'A'}) -> rmellipse.uobjects.RMEMeas
 
       Combine repeated measurements that are within a single RMEMeas object
       across a dimension with uncertainty into a single measurement.

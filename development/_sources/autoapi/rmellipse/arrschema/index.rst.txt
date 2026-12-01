@@ -59,7 +59,7 @@ Package Contents
 
 
 
-   .. py:method:: zeros(attrs: Mapping | None = None, **coords: numpy.ndarray | xarray.DataArray) -> AnnotatedArray
+   .. py:method:: zeros(attrs: collections.abc.Mapping | None = None, **coords: numpy.ndarray | xarray.DataArray) -> AnnotatedArray
       :classmethod:
 
 
@@ -67,7 +67,7 @@ Package Contents
 
       If extra coordinates are
       supplied they will be inserted at the first arbitrary dimension
-      specificier in the AnnotatedArray's schema ('...'). Coordinates
+      specifier in the AnnotatedArray's schema ('...'). Coordinates
       with set values can be ignored, and will be automatically inserted.
 
       Zero array is initialized with numpy.zeros.
@@ -87,7 +87,7 @@ Package Contents
 
 
 
-   .. py:method:: zeros_from(prototype: AnnotatedArray, drop_dims: list[str] | None = None, rename_dims: Mapping | None = None, use_coords: Mapping | None = None, reorder: bool = True, validate: bool = True, attrs: Mapping | None = None, **coords) -> AnnotatedArray
+   .. py:method:: zeros_from(prototype: AnnotatedArray, drop_dims: list[str] | None = None, rename_dims: collections.abc.Mapping | None = None, use_coords: collections.abc.Mapping | None = None, reorder: bool = True, validate: bool = True, attrs: collections.abc.Mapping | None = None, **coords) -> AnnotatedArray
       :classmethod:
 
 
@@ -124,7 +124,7 @@ Package Contents
 
 
 
-.. py:class:: ArraySchema(shape: tuple[str | int | types.EllipsisType, ...], dims: tuple[str | types.EllipsisType, ...], dtype: type | None = None, units: str | None = None, coords: Mapping = {}, attrs: pydantic.BaseModel = None)
+.. py:class:: ArraySchema(shape: tuple[str | int | types.EllipsisType, ...], dims: tuple[str | types.EllipsisType, ...], dtype: type | None = None, units: str | None = None, coords: collections.abc.Mapping = {}, attrs: pydantic.BaseModel = None)
 
    Bases: :py:obj:`dict`
 
@@ -142,7 +142,7 @@ Package Contents
                 ellipses.
    :type dims: tuple[str | EllipsisType, ...]
    :param dtype: Type must be parseable by numpy's dtype (e.g. f8, c8, u8, etc).
-                 None means no datatype requriement, can be Any.
+                 None means no datatype requirement, can be Any.
    :type dtype: type | None
    :param units: Mapping of units to the array structure.
    :type units: Mapping, optional
@@ -169,7 +169,7 @@ Package Contents
       :param arr: Array to check.
       :type arr: AnnotatedArray
       :param attach_schema: If True, the schema is dumped into a string and
-                            attatched to the attrs of the input data array.
+                            attached to the attrs of the input data array.
                             The default is True.
       :type attach_schema: bool, optional
 

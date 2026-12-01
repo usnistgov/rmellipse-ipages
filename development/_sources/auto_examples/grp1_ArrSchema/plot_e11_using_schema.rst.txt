@@ -26,7 +26,7 @@ users and developers, annotate functions which are expecting specific kinds
 of data, validate data expected to conform to a paritcular model, and to
 facilitate instantiation datamodels with complex structures.
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-17
+.. GENERATED FROM PYTHON SOURCE LINES 11-16
 
 .. code-block:: Python
 
@@ -36,7 +36,7 @@ facilitate instantiation datamodels with complex structures.
     from pydantic import BaseModel, ConfigDict
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-28
+.. GENERATED FROM PYTHON SOURCE LINES 17-27
 
 Instantiation
 -------------
@@ -49,7 +49,7 @@ data structure with a lot of requirements, including specific metadata. Using
 the AnnotatedArray format, you can generate an empty data set fairly
 concisely.
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-72
+.. GENERATED FROM PYTHON SOURCE LINES 27-71
 
 .. code-block:: Python
 
@@ -59,7 +59,7 @@ concisely.
         # Enable extra fields
         model_config = ConfigDict(extra='allow')
         operator: str
-        temperature_celcius: float
+        temperature_celsius: float
 
 
     class TimeAndFrequencySweep(rme.AnnotatedArray):
@@ -80,7 +80,7 @@ concisely.
         frequency=np.linspace(1, 10, 10),
         attrs={
             'operator': 'reader',
-            'temperature_celcius': 23.5,
+            'temperature_celsius': 23.5,
         },
     )
 
@@ -89,7 +89,7 @@ concisely.
         frequency=np.linspace(1, 10, 10),
         attrs={
             'operator': 'reader',
-            'temperature_celcius': 22.5,
+            'temperature_celsius': 22.5,
         },
     )
 
@@ -98,7 +98,7 @@ concisely.
     current[...] = np.random.rand(*current.shape)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-78
+.. GENERATED FROM PYTHON SOURCE LINES 72-77
 
 Validation
 ----------
@@ -106,7 +106,7 @@ Validation
 If you already have an array that you think should perform to a particular
 schema, you can try validating it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-87
+.. GENERATED FROM PYTHON SOURCE LINES 77-86
 
 .. code-block:: Python
 
@@ -120,7 +120,7 @@ schema, you can try validating it.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 88-99
+.. GENERATED FROM PYTHON SOURCE LINES 87-98
 
 Annotating Functions
 --------------------
@@ -134,7 +134,7 @@ what the approximate temperature was. We could write a function to do that,
 and then annotate the inputs and outputs of that function using the
 AnnotatedArray types we defined.
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-137
+.. GENERATED FROM PYTHON SOURCE LINES 98-137
 
 .. code-block:: Python
 
@@ -161,12 +161,13 @@ AnnotatedArray types we defined.
         frequency : float
             Frequency where the most time average power was measured
         temperature : float
-            Approximate temperatue from metadata.
+            Approximate temperature from metadata.
         """
 
-        mean_temp = np.mean(
-            [voltages.attrs['temperature_celcius'], current.attrs['temperature_celcius']]
-        )
+        mean_temp = np.mean([
+            voltages.attrs['temperature_celsius'],
+            current.attrs['temperature_celsius'],
+        ])
         power = voltages * current
         time_average = power.mean(dim='time')
         i_max = np.argmax(time_average.data)

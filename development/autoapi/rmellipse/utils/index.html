@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>rmellipse.utils &#8212; Rocky Mountain Ellipse 0.1.dev38+g73792b973 documentation</title>
+    <title>rmellipse.utils &#8212; Rocky Mountain Ellipse 0.1.dev79+g45334ef22 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="../../../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=27fed22d" />
@@ -14,7 +14,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <script src="../../../_static/documentation_options.js?v=1c864f3a"></script>
+    <script src="../../../_static/documentation_options.js?v=f0fc300d"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -30,7 +30,7 @@
 <script>
 $(document).ready(function(){
   // Mark external (non-nist.gov) A tags with class "external"
-  //If the adress start with https and ends with nist.gov
+  //If the address start with https and ends with nist.gov
   var re_nist = new RegExp('^https?:\/\/((^\/)*\.)*nist\\.gov(\/|$)');
   //Regex to find address that start with https
   var re_absolute_address = new RegExp('^((https?:)?\/\/)');
@@ -136,8 +136,8 @@ $(document).ready(function(){
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="rmellipse.utils.MUFMeasParser.parmameter_dict">
-<span class="sig-name descname"><span class="pre">parmameter_dict</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#rmellipse.utils.MUFMeasParser.parmameter_dict" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rmellipse.utils.MUFMeasParser.parameter_dict">
+<span class="sig-name descname"><span class="pre">parameter_dict</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#rmellipse.utils.MUFMeasParser.parameter_dict" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -221,7 +221,7 @@ save_fcn_extra_args(data,filepath,*save_fcn_extra_args).</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target_dir</strong> (<em>str</em>) – directory where data should be saved</p></li>
-<li><p><strong>save_fcn</strong> (<em>callable</em><em>, </em><em>optional</em>) – function that saves data in the propper format. Should take
+<li><p><strong>save_fcn</strong> (<em>callable</em><em>, </em><em>optional</em>) – function that saves data in the proper format. Should take
 the data to be saved as the first argument and the file path as
 the second.</p></li>
 <li><p><strong>save_fcn_extra_args</strong> (<em>tuple</em><em>, </em><em>optional</em>) – extra arguments for the save function if necessary, by default ().</p></li>
@@ -255,7 +255,7 @@ that function will alter file paths.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>saved_object</strong> (<em>Union</em><em>[</em><em>GROUP</em><em>, </em><em>DATASET</em><em>]</em>) – Group or datset that contains Python object.</p></li>
+<li><p><strong>saved_object</strong> (<em>Union</em><em>[</em><em>GROUP</em><em>, </em><em>DATASET</em><em>]</em>) – Group or dataset that contains Python object.</p></li>
 <li><p><strong>parent</strong> (<em>GROUP_SAVEABLE</em><em>, </em><em>optional</em>) – Parent of this object (Python object). The default is None.</p></li>
 <li><p><strong>load_big_objects</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, fully load all objects into memory. If False,
 only the attributes of big objects will be loaded. The default is True.</p></li>
@@ -346,17 +346,17 @@ below it.</p>
 <ul class="simple">
 <li><p>After initialization, the group saveable object is independent</p></li>
 </ul>
-<p>from the goup that it was initialized from, and the group(s) it was
+<p>from the group that it was initialized from, and the group(s) it was
 saved to. So, changing the group saveable object does not change either
 the group it was initialized from, or the group(s) it was saved to.</p>
 </div></blockquote>
 </section>
-<section id="recomendations-for-derived-classes">
-<h3>Recomendations for derived classes<a class="headerlink" href="#recomendations-for-derived-classes" title="Link to this heading">¶</a></h3>
+<section id="recommendations-for-derived-classes">
+<h3>Recommendations for derived classes<a class="headerlink" href="#recommendations-for-derived-classes" title="Link to this heading">¶</a></h3>
 <blockquote>
 <div><ul class="simple">
 <li><p>All attributes should be saveable types (see module description)</p></li>
-<li><p>The names of all attributes match the keywords of contructor</p></li>
+<li><p>The names of all attributes match the keywords of constructor</p></li>
 </ul>
 <p>keyword arguments. Ex. if the object has an attribute called “foo”,
 the constructor will take a keyword argument called “foo”.</p>
@@ -491,7 +491,7 @@ subtree.</p>
 tables.</p>
 <p>If there is already an object with the same unique id in a
 parent’s lookup table, then that is the real one, and this is a copy.
-In that case, do not upate the lookup table.</p>
+In that case, do not update the lookup table.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -539,9 +539,9 @@ data.attrs[“name”] == key.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>key</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of child. If None, check if the data has a name.
-The defualt is None.</p></li>
+The default is None.</p></li>
 <li><p><strong>data</strong> (<em>SAVEABLE</em><em>, </em><em>optional</em>) – Data to add. If None, initialize an empty group_saveable object.
-The defualt is None.</p></li>
+The default is None.</p></li>
 <li><p><strong>is_big_object</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, when this object is read from a file, it will
 be ignored if the load_big_objects argument is set to False.
 The default is False.</p></li>

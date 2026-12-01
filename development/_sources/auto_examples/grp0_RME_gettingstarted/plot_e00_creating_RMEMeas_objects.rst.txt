@@ -27,7 +27,7 @@ how to create linear uncertainty mechanisms, and how to create probability
 distributions for Monte Carlo analysis. Indexing and interpolating are also
 briefly discussed.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-22
+.. GENERATED FROM PYTHON SOURCE LINES 13-21
 
 Initializing from a Nominal Data Set
 ------------------------------------
@@ -38,7 +38,7 @@ add the uncertainty mechanisms and Monte Carlo data.
 With this function you just provide a nominal data set and a name for
 your object. The name is used when saving to formats like xml and hdf5.
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-35
+.. GENERATED FROM PYTHON SOURCE LINES 21-34
 
 .. code-block:: Python
 
@@ -56,7 +56,7 @@ your object. The name is used when saving to formats like xml and hdf5.
     print(meas.nom)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-54
+.. GENERATED FROM PYTHON SOURCE LINES 35-53
 
 -----------------------
 
@@ -69,7 +69,7 @@ it 1 standard uncertainty.
 This example adds a linear uncertainty mechanism with infinite degrees of
 freedom, because
 it comes from an external source we trust, and perturbs each element in the
-nominal data set by 0.001.
+nominal data set by 0.01.
 We also add a unique ID to the mechanism name, because we want to be sure
 that this mechanism will be fully independent in the event someone
 uses it with other uncertainty objects they might create in their own
@@ -77,7 +77,7 @@ scripts. We also categorize it as Type B and categorize it's origin from
 a data sheet so we can group this mechanism down the road with mechanisms
 from similar sources.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-65
+.. GENERATED FROM PYTHON SOURCE LINES 53-64
 
 .. code-block:: Python
 
@@ -93,12 +93,12 @@ from similar sources.
     print(meas.stdunc(k=1).cov)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 66-68
+.. GENERATED FROM PYTHON SOURCE LINES 65-67
 
-For linear uncertainties can calculate degrees of freedom
+For linear uncertainties we can calculate degrees of freedom
 associated with each measurand.
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-78
+.. GENERATED FROM PYTHON SOURCE LINES 67-77
 
 .. code-block:: Python
 
@@ -113,7 +113,7 @@ associated with each measurand.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-86
+.. GENERATED FROM PYTHON SOURCE LINES 78-85
 
 Monte Carlo Distributions
 -------------------------
@@ -123,7 +123,7 @@ in Monte Carlo uncertainty analysis using
 :func:`rmellipse.uobjects.RMEMeas.add_mc_sample`. It is expecting a DataArray
 with the same dimensions and coordinates as the nominal.
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-92
+.. GENERATED FROM PYTHON SOURCE LINES 85-91
 
 .. code-block:: Python
 
@@ -134,12 +134,12 @@ with the same dimensions and coordinates as the nominal.
     print(meas.stdunc(k=1).mc)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-95
+.. GENERATED FROM PYTHON SOURCE LINES 92-94
 
 We can also calculate uncertainty bounds for a given expansion factor
 (nominal + k * standard uncertainty).
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-98
+.. GENERATED FROM PYTHON SOURCE LINES 94-97
 
 .. code-block:: Python
 
@@ -147,7 +147,7 @@ We can also calculate uncertainty bounds for a given expansion factor
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-116
+.. GENERATED FROM PYTHON SOURCE LINES 98-115
 
 Indexing
 --------
@@ -167,7 +167,7 @@ Monte Carlo samples.
 Please refer to the xarray documentation for more details on how to use
 these indexing functions.
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-135
+.. GENERATED FROM PYTHON SOURCE LINES 115-134
 
 .. code-block:: Python
 
@@ -191,7 +191,7 @@ these indexing functions.
     print(meas.sel(d1=0.1, d2='a'), '\n')
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 136-141
+.. GENERATED FROM PYTHON SOURCE LINES 135-140
 
 Indexing Covariance and Monte Carlo Data
 ----------------------------------------
@@ -199,7 +199,7 @@ Indexing Covariance and Monte Carlo Data
 If you wish to get a view into specific uncertainty mechanisms, or specific
 samples in the Monte Carlo distribution, then use the function `usel`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 141-150
+.. GENERATED FROM PYTHON SOURCE LINES 140-149
 
 .. code-block:: Python
 
@@ -213,13 +213,13 @@ samples in the Monte Carlo distribution, then use the function `usel`.
     print(linunc)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 151-154
+.. GENERATED FROM PYTHON SOURCE LINES 150-153
 
 We can also look a one or more of the Monte Carlo samples
 by throwing away the covariance data and just keeping one of the Monte Carlo
 samples.
 
-.. GENERATED FROM PYTHON SOURCE LINES 154-158
+.. GENERATED FROM PYTHON SOURCE LINES 153-157
 
 .. code-block:: Python
 
@@ -228,7 +228,7 @@ samples.
     print(sample.mc[0, ...])
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 159-166
+.. GENERATED FROM PYTHON SOURCE LINES 158-165
 
 While the xarray indexing methods retain all uncertainty rows, ``usel`` can
 select specific covariance mechanisms and stochastic Monte Carlo samples.
@@ -238,7 +238,7 @@ Monte Carlo sample 0 is an ordinary stochastic trial and may be selected.
 For example, giving empty lists for ``umech_id`` and ``sample_id`` throws
 away all uncertainty information and keeps only the covariance nominal.
 
-.. GENERATED FROM PYTHON SOURCE LINES 166-172
+.. GENERATED FROM PYTHON SOURCE LINES 165-171
 
 .. code-block:: Python
 
@@ -249,7 +249,7 @@ away all uncertainty information and keeps only the covariance nominal.
     print(nominal_only.stdunc())
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 173-178
+.. GENERATED FROM PYTHON SOURCE LINES 172-177
 
 Assigning RMEMeas
 -----------------
@@ -257,7 +257,7 @@ Assigning RMEMeas
 Currently, RMEMeas objects indexing functions do not support item assignment.
 Values can be reassigned through propagation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 178-184
+.. GENERATED FROM PYTHON SOURCE LINES 177-183
 
 .. code-block:: Python
 
@@ -268,14 +268,14 @@ Values can be reassigned through propagation.
         print(e)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 185-189
+.. GENERATED FROM PYTHON SOURCE LINES 184-188
 
 Interpolating
 -------------
 
 RMEMeas supports interpolation by wrapping xarray's built in `interp` function.
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-191
+.. GENERATED FROM PYTHON SOURCE LINES 188-190
 
 .. code-block:: Python
 

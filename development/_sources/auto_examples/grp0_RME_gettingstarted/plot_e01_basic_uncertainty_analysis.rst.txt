@@ -30,12 +30,12 @@ with a Monte Carlo distribution and single linear uncertainty mechanism.
 We define a propagator and a propagation function to calculate power and
 perform the uncertainty analysis.
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-18
+.. GENERATED FROM PYTHON SOURCE LINES 15-17
 
 Importing packages
 ------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-24
+.. GENERATED FROM PYTHON SOURCE LINES 17-23
 
 .. code-block:: Python
 
@@ -46,7 +46,7 @@ Importing packages
     import xarray as xr
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-30
+.. GENERATED FROM PYTHON SOURCE LINES 24-29
 
 Creating a propagator
 ---------------------
@@ -54,7 +54,7 @@ Creating a propagator
 The first step is to define a propagator. This is the object that inspects
 functions for uncertainty objects, propagating them according to its settings.
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-33
+.. GENERATED FROM PYTHON SOURCE LINES 29-32
 
 .. code-block:: Python
 
@@ -62,7 +62,7 @@ functions for uncertainty objects, propagating them according to its settings.
     myprop = rme.RMEProp(montecarlo_sims=1000, sensitivity=True)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-63
+.. GENERATED FROM PYTHON SOURCE LINES 33-62
 
 Creating RMEMeas objects
 ------------------------
@@ -94,7 +94,7 @@ value and index 1 representing the uncertainty associated with the Gaussian
 we sampled from). The `RMEMeas.mc` attribute will have shape (1000,), with
 every index representing a sample from the Gaussian distribution.
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-96
+.. GENERATED FROM PYTHON SOURCE LINES 62-95
 
 .. code-block:: Python
 
@@ -132,7 +132,7 @@ every index representing a sample from the Gaussian distribution.
     print('V linear uncertainty mechanisms :', V.umech_id)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-134
+.. GENERATED FROM PYTHON SOURCE LINES 96-133
 
 Propagating Through a Function
 ------------------------------
@@ -172,7 +172,7 @@ for more details.
 The propagator will name your RMEMeas object using the name of the function
 you used to propagate it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 134-147
+.. GENERATED FROM PYTHON SOURCE LINES 133-146
 
 .. code-block:: Python
 
@@ -190,14 +190,14 @@ you used to propagate it.
     p = power(V, I)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 148-152
+.. GENERATED FROM PYTHON SOURCE LINES 147-151
 
 Evaluating Uncertainty
 ----------------------
 
 We can calculate the standard uncertainty of a RMEMeas object easily!
 
-.. GENERATED FROM PYTHON SOURCE LINES 152-159
+.. GENERATED FROM PYTHON SOURCE LINES 151-158
 
 .. code-block:: Python
 
@@ -209,14 +209,14 @@ We can calculate the standard uncertainty of a RMEMeas object easily!
     print('monte-carlo uncertainty:', mcunc)
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 160-164
+.. GENERATED FROM PYTHON SOURCE LINES 159-163
 
 We can easily calculate the lower/upper uncertainty bounds for a given
 expansion factor on the uncertainty, degrees of freedom based on the linear
 sensitivity analysis, and confidence intervals based on the linear sensitivity
 analysis.
 
-.. GENERATED FROM PYTHON SOURCE LINES 164-176
+.. GENERATED FROM PYTHON SOURCE LINES 163-175
 
 .. code-block:: Python
 
